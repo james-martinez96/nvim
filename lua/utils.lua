@@ -126,3 +126,23 @@ vim.keymap.set("n", "<leader>rc", RemoveInlineBlockComment, { noremap = true, si
 
 -- Run Tests for the current file
 vim.keymap.set("n", "<space>tf", "<cmd>PlenaryBustedFile %<CR>")
+
+-- Nob
+vim.api.nvim_create_user_command("Nob", function(opts)
+    local old = vim.o.makeprg
+    vim.o.makeprg = "./nob"
+    vim.cmd("silent make! " .. opts.args)
+    -- vim.cmd("make! " .. opts.args)
+    vim.o.makeprg = old
+    vim.cmd("botright cwindow")
+    if #vim.fn.getqflist() == 0 then
+        vim.notify("nob: build OK")
+    end
+end, {
+    nargs = "*",
+    complete = function()
+        return { "build", "test", "clean" }
+    end,
+    desc = "Run ./nob with optional subcommand",
+})
+vim.cmd([[cnoreabbrev <expr> nob (getcmdtype() == ':' && getcmdline() ==# 'nob') ? 'Nob' : 'nob']])
