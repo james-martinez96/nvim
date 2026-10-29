@@ -13,9 +13,9 @@ local lsp_servers = {
     -- },
     -- LSP for duckyscript
     -- ducky = {
-    --   cmd = {"python", "/mnt/usb/flipper/duckyscript/ducky_lsp.py"},
-    --   filetypes = {"duckyscript"},
-    --   root_dir = vim.fn.getcwd(),
+    --     cmd = { "python", "/mnt/usb/duckyscript/ducky_lsp.py" },
+    --     filetypes = { "duckyscript" },
+    --     root_dir = vim.fn.getcwd(),
     -- },
     bashls = {},
     -- jdtls = {},
