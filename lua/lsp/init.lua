@@ -24,6 +24,11 @@ local lsp_servers = {
         on_attach = function(client, bufnr)
             client.server_capabilities.documentFormattingProvider = false
             client.server_capabilities.documentRangeFormattingProvider = false
+            -- Suckless projects
+            local fname = vim.api.nvim_buf_get_name(bufnr)
+            if fname:match("config%.h$") or fname:match("config%.def%.h$") then
+                vim.diagnostic.enable(false, { bufnr = bufnr })
+            end
         end,
     },
     -- cpptools = {},
@@ -59,6 +64,7 @@ local lsp_servers = {
                     includeInlayEnumMemberValueHints = true,
                 },
             },
+            provideFormatter = false,
         },
     },
     -- kotlin_language_server = {},
@@ -69,6 +75,7 @@ local lsp_servers = {
     cssmodules_ls = {},
     vimls = {},
     texlab = {},
+    termux_language_server = {},
     ltex_plus = {
         filetypes = { "tex", "gitcommit" },
         settings = {
@@ -81,6 +88,15 @@ local lsp_servers = {
     arduino_language_server = {},
     html = {
         filetypes = { "html" },
+
+        init_options = {
+            configurationSection = { "html", "css", "javascript" },
+            embeddedLanguages = {
+                css = false,
+                javascript = false,
+            },
+            provideFormatter = false,
+        },
     },
     lua_ls = {
         cmd = { "lua-language-server" },
@@ -186,7 +202,24 @@ vim.api.nvim_create_autocmd("LspAttach", {
             -- Create a keymap for vim.lsp.buf.implementation ...
             vim.keymap.set("n", "gD", lsp.buf.declaration, vim.tbl_extend("force", opts, { desc = "goto declaration" }))
             vim.keymap.set("n", "gd", lsp.buf.definition, vim.tbl_extend("force", opts, { desc = "goto definition" }))
-            vim.keymap.set("n", "S", lsp.buf.hover, vim.tbl_extend("force", opts, { desc = "hover info" }))
+            -- vim.keymap.set("n", "S", lsp.buf.hover, vim.tbl_extend("force", opts, { desc = "hover info" }))
+            -- vim.keymap.set("n", "S", function()
+            --     local clients = vim.lsp.get_clients({ bufnr = args.buf, method = "textDocument/hover" })
+            --
+            --     if #clients > 0 then
+            --         vim.lsp.buf.hover()
+            --     else
+            --         local cword = vim.fn.expand("<cword>")
+            --         if cword ~= "" then
+            --             local ok = pcall(function()
+            --                 vim.cmd("help " .. cword)
+            --             end)
+            --             if not ok then
+            --                 vim.notify("No help tag found for '" .. cword .. "'", vim.log.levels.WARN)
+            --             end
+            --         end
+            --     end
+            -- end, vim.tbl_extend("force", opts, { desc = "hover info" }))
             vim.keymap.set(
                 "n",
                 "gi",

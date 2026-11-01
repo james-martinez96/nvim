@@ -11,7 +11,8 @@ return {
                 .. "CRITICAL: Do NOT assume the code is related to Neovim, text editor plugins, or Lua configs unless explicitly told so."
                 .. "Analyze code strictly within its native project context."
                 .. "Provide direct, accurate technical answers with zero hallucinated editor dependencies."
-                .. "always remeber to close code fences (or code block markers)"
+                .. "Always remeber to close code fences (or code block markers)."
+                .. "Do not include line numbers in code blocks."
                 .. "NO MISTAKES."
 
             require("codecompanion").setup({
@@ -25,6 +26,11 @@ return {
                         show_token_count = true, -- Show the token count for each response?
                         show_tools_processing = true, -- Show the loading message when tools are being executed?
                         start_in_insert_mode = false, -- Open the chat buffer in insert mode?
+                    },
+                    action_palette = {
+                        opts = {
+                            show_preset_prompts = true,
+                        },
                     },
                 },
                 strategies = {
@@ -56,11 +62,11 @@ return {
                                     chat_url = "/v1/chat/completions",
                                     api_key = "local-no-key-required",
                                 },
-                                schema = {
-                                    model = {
-                                        default = "LFM2-8B-A1B",
-                                    },
-                                },
+                                -- schema = {
+                                --     model = {
+                                --         default = "LFM2-8B-A1B",
+                                --     },
+                                -- },
                             })
                         end,
                     },

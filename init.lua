@@ -24,6 +24,7 @@ vim.opt.rtp:prepend(lazypath)
 
 local opts = {}
 
+-- require("splash-screen")
 require("header")
 require("keymaps")
 -- require("mouse")
