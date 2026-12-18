@@ -146,3 +146,10 @@ end, {
     desc = "Run ./nob with optional subcommand",
 })
 vim.cmd([[cnoreabbrev <expr> nob (getcmdtype() == ':' && getcmdline() ==# 'nob') ? 'Nob' : 'nob']])
+
+-- Hex Edit
+vim.api.nvim_create_user_command("Hexedit", function ()
+	vim.cmd("%!xxd")
+	vim.o.ft = "xxd"
+end, {})
+
