@@ -88,7 +88,14 @@ function M.toggle_terminal(cmd)
     -- Spawn terminal if the buffer isn't active
     if vim.bo[state.floating.buf].buftype ~= "terminal" then
         if cmd then
-            vim.fn.jobstart(cmd, { term = true })
+            vim.fn.jobstart(cmd, {
+                term = true,
+                on_exit = function(job_id, exit_code, event)
+                    if exit_code == 0 and vim.api.nvim_win_is_valid(state.floating.win) then
+                        vim.api.nvim_win_hide(state.floating.win)
+                    end
+                end,
+            })
         else
             vim.cmd.terminal()
         end
