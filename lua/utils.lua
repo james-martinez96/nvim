@@ -112,7 +112,8 @@ end)
 local fterm = require("float")
 local function run_love2d()
     -- Execute Love2D, then hand control back to interactive shell
-    fterm.toggle_terminal("love ./src ; $SHELL")
+    -- fterm.toggle_terminal("love ./src ; $SHELL")
+    fterm.toggle_terminal("love ./src")
 end
 vim.api.nvim_create_user_command("Love", run_love2d, {})
 
